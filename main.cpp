@@ -4,10 +4,10 @@ using namespace std;
 int main()
 {
 
-	float PlayerHP = 100.0f;
-	float MonsterHP = 100.0f;
-	float PlayerAttack = 30.0f;
-	float MonsterAttack = 20.0f;
+	float PlayerHP = 100;
+	float MonsterHP = 100;
+	float PlayerAttack = 30;
+	float MonsterAttack = 20;
 	int Type = 0;
 
 	srand((unsigned int)time(nullptr));
