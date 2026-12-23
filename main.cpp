@@ -10,10 +10,11 @@ int main()
 	float MonsterAttack = 20;
 	int Type = 0;
 
-	srand((unsigned int)time(nullptr));
+	
 
 	while ( PlayerHP > 0 && MonsterHP > 0 )
 	{
+		srand((unsigned int)time(nullptr));
 		cout << endl;
 		cout << "Player HP는" << PlayerHP << "입니다." << endl;
 		cout << "Monster HP는 " << MonsterHP << "입니다." << endl;
@@ -27,19 +28,24 @@ int main()
 		float MonsterPercent = (float)(rand() % 100 + 1) / 100.0f;
 		int PlayerType = Type;
 		int MonsterType = rand() % 2 + 1;
+		float AdditiveEffect = 0.3f;
 
 		if (PlayerType == 2)
 		{
 			cout << "플레이어 방어!" << endl;
 			PlayerPercent = 0;
-			MonsterPercent *= 0.7;
+			MonsterPercent *= 0.7f;
 		}
 		if (MonsterType == 2)
 		{
 			cout << "몬스터 방어!" << endl;
 			MonsterPercent = 0;
-			PlayerPercent *= 0.7;
+			PlayerPercent *= 0.7f;
 		}
+
+		float RealPercent = (1.0f - AdditiveEffect);
+		int MonsterDamage = (int)(PlayerAttack * PlayerPercent * RealPercent);
+		int PlayerDamage = (int)(MonsterAttack * MonsterPercent * RealPercent);
 
 		MonsterHP -= (int)(PlayerAttack * PlayerPercent);
 		PlayerHP -= (int)(MonsterAttack * MonsterPercent);
