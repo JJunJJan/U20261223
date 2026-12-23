@@ -63,7 +63,11 @@ int main()
 	PlayerHP = PlayerHP < 0 ? 0 : PlayerHP;
 	MonsterHP = MonsterHP < 0 ? 0 : MonsterHP;
 
-	if (PlayerHP == 0)
+	if (PlayerHP == 0 && MonsterHP == 0)
+	{
+		cout << "무승부!!!" << endl;
+	}
+	else if( PlayerHP == 0 )
 	{
 		cout << "플레이어 패배!!!" << endl;
 	}
