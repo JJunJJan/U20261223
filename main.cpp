@@ -45,12 +45,12 @@ int main()
 
 		if (PlayerType == 1)
 		{
-			cout << "몬스터가 플레이어에게 " << (int)(PlayerAttack * PlayerPercent) << "피해를 줌!" << endl;
+			cout << "플레이어가 몬스터에게 " << (int)(PlayerAttack * PlayerPercent) << "피해를 줌!" << endl;
 		}
 
 		if (MonsterType == 1)
 		{
-			cout << "플레이어가 몬스터에게 " << (int)(MonsterAttack * MonsterPercent) << "피해를 줌!" << endl;
+			cout << "몬스터가 플레이어에게 " << (int)(MonsterAttack * MonsterPercent) << "피해를 줌!" << endl;
 		}
 		
 		cout << endl;
