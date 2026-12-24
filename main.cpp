@@ -1,90 +1,127 @@
 #include <iostream>
+#include <conio.h>
 using namespace std;
 
-int main()
+
+#define MAX_Y_SIZE 10
+#define MAX_X_SIZE 10
+
+
+int main(int argc, char* argv[])
 {
 
-	float PlayerHP = 100;
-	float MonsterHP = 100;
-	float PlayerAttack = 30;
-	float MonsterAttack = 20;
-	int Type = 0;
-
-	
-
-	while ( PlayerHP > 0 && MonsterHP > 0 )
+	int Map[MAX_Y_SIZE][MAX_X_SIZE] =
 	{
-		srand((unsigned int)time(nullptr));
-		cout << endl;
-		cout << "Player HP는" << PlayerHP << "입니다." << endl;
-		cout << "Monster HP는 " << MonsterHP << "입니다." << endl;
-		cout << endl;
-		cout << "1 : Attack, 2 : Defense ?" << endl;
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+	};
+
+	//Monster
+
+	char MapData[10] = { ' ', '#', };
+	char MonsterShape = 'M';
+	bool bRunning = true;
+
+	int PlayerX = 1;
+	int PlayerY = 1;
+
+	int MonsterX = 8;
+	int MonsterY = 8;
+
+	srand(unsigned int(time(nullptr)));
+
+	while (bRunning)
+	{
+		//tick
+		
+		system("cls");
 
 		//input
-		cin >> Type;
+		int Key = 0;
 
-		float PlayerPercent = (float)(rand() % 100 + 1) / 100.0f;
-		float MonsterPercent = (float)(rand() % 100 + 1) / 100.0f;
-		int PlayerType = Type;
-		int MonsterType = rand() % 2 + 1;
-		float AdditiveEffect = 0.3f;
+		int PlayerNextX = PlayerX;
+		int PlayerNextY = PlayerY;
 
-		if (PlayerType == 2)
+		int MonsterNextX = MonsterX;
+		int MonsterNextY = MonsterY;
+
+		//M
+		int randomX = (rand() % 2) * 2 - 1;
+		int randomY = (rand() % 2) * 2 - 1;
+
+		//cout << randomX<< ", " << randomY << endl;
+		if (rand() % 2 == 1)
 		{
-			cout << "플레이어 방어!" << endl;
-			PlayerPercent = 0;
-			MonsterPercent *= 0.7f;
+			MonsterNextX += randomX;
 		}
-		if (MonsterType == 2)
+		else
 		{
-			cout << "몬스터 방어!" << endl;
-			MonsterPercent = 0;
-			PlayerPercent *= 0.7f;
-		}
-
-		float RealPercent = (1.0f - AdditiveEffect);
-		int MonsterDamage = (int)(PlayerAttack * PlayerPercent * RealPercent);
-		int PlayerDamage = (int)(MonsterAttack * MonsterPercent * RealPercent);
-
-		MonsterHP -= (int)(PlayerAttack * PlayerPercent);
-		PlayerHP -= (int)(MonsterAttack * MonsterPercent);
-
-		if (PlayerType == 1)
-		{
-			cout << "플레이어가 몬스터에게 " << (int)(PlayerAttack * PlayerPercent) << "피해를 줌!" << endl;
+			MonsterNextY += randomY;
 		}
 
-		if (MonsterType == 1)
+
+
+		if (_kbhit())
 		{
-			cout << "몬스터가 플레이어에게 " << (int)(MonsterAttack * MonsterPercent) << "피해를 줌!" << endl;
+			Key = _getch();
 		}
-		
-		cout << endl;
+
+		if (Key == 49)
+			PlayerNextX--;
+		else if (Key == 50)
+			PlayerNextY++;
+		else if (Key == 51)
+			PlayerNextX++;
+		else if (Key == 53)
+			PlayerNextY--;
 
 
-	}
-	
-	// (0보다 작은가) ? //(맞다면)  0    // (아니라면) : ~~
-	PlayerHP = PlayerHP < 0 ? 0 : PlayerHP;
-	MonsterHP = MonsterHP < 0 ? 0 : MonsterHP;
+		//render
+		if (Map[PlayerNextY][PlayerNextX] == 0)
+		{
 
-	if (PlayerHP == 0 && MonsterHP == 0)
-	{
-		cout << "무승부!!!" << endl;
+			PlayerX = PlayerNextX;
+			PlayerY = PlayerNextY;
+		}
+		if (Map[MonsterNextY][MonsterNextX] == 0)
+		{
+
+			MonsterX = MonsterNextX;
+			MonsterY = MonsterNextY;
+		}
+		for (int Y = 0; Y < MAX_Y_SIZE; ++Y)
+		{
+			for (int X = 0; X < MAX_X_SIZE; ++X)
+			{
+				if (PlayerX == X && PlayerY == Y)
+				{
+					cout << "P" << " ";
+				}
+				else if (MonsterX == X && MonsterY == Y)
+				{
+					cout << MonsterShape << " ";
+				}
+				else
+				{
+					cout << MapData[Map[Y][X]] << " ";
+				}
+			}
+			cout << endl;
+		}
+
 	}
-	else if( PlayerHP == 0 )
-	{
-		cout << "플레이어 패배!!!" << endl;
-	}
-	else
-	{
-		cout << "플레이어 승리!!!" << endl;
-	}
-	cout << endl;
+
+
 
 
 
 	return 0;
 }
-
